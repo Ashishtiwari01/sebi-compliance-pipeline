@@ -1,0 +1,57 @@
+# =============================================================================
+# .gitignore  —  SEBI Compliance Pipeline
+# =============================================================================
+# Files and directories that must NEVER be committed to version control.
+# Committing a .env file or database file to GitHub is one of the most
+# common security incidents in developer portfolios — credentials become
+# permanently visible in the git history even after deletion.
+# =============================================================================
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+
+# ── Virtual Environments ──────────────────────────────────────────────────────
+venv/
+env/
+.env/
+.venv/
+
+# ── Environment Variables & Secrets ──────────────────────────────────────────
+# NEVER commit .env files — they contain database passwords, API keys, etc.
+.env
+.env.local
+.env.production
+*.secret
+
+# ── Database Files ────────────────────────────────────────────────────────────
+# SQLite database contains real (or test) transaction data — not for GitHub.
+*.db
+*.sqlite
+*.sqlite3
+
+# ── IDE & Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Build & Distribution ──────────────────────────────────────────────────────
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# ── Testing & Coverage ────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/

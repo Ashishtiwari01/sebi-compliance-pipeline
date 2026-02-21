@@ -1,0 +1,30 @@
+# =============================================================================
+# requirements.txt  —  SEBI Compliance Pipeline v2.0
+# =============================================================================
+# Install all dependencies with:
+#   pip install -r requirements.txt
+#
+# For production, pin exact versions (use pip freeze > requirements.txt after
+# testing) to ensure reproducible deployments. The versions below are minimum
+# compatible versions — newer patch releases are generally safe.
+# =============================================================================
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi>=0.100.0          # ASGI web framework — routing, dependency injection, OpenAPI
+uvicorn>=0.23.0           # ASGI server — runs the FastAPI application
+python-multipart>=0.0.6   # Required by FastAPI to parse multipart/form-data file uploads
+
+# ── Data Processing ───────────────────────────────────────────────────────────
+pandas>=2.0.0             # DataFrame operations — vectorised compliance rules engine
+numpy>=1.24.0             # Numeric arrays underlying Pandas (usually installed with pandas)
+
+# ── Database ──────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.0         # ORM — FlaggedTransaction and UploadAuditLog models
+pymysql>=1.1.0            # MySQL driver — required when DATABASE_URL uses mysql+pymysql://
+cryptography>=41.0.0      # Required by pymysql for SSL connections to MySQL
+
+# ── Security ──────────────────────────────────────────────────────────────────
+slowapi>=0.1.9            # Rate limiting — token-bucket algorithm per client IP
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+structlog>=23.1.0         # Structured JSON logging — ISO 27001 A.12.4 audit trail
